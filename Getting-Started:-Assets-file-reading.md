@@ -104,6 +104,7 @@ foreach (var data in components)
     var componentPointer = component["component"];
     ...
 }
+```
 
 Here we get `m_Components/Array` and loop through the elements. Each element returns `ComponentPair data` so we need to get the pointer field called `component`.
 
