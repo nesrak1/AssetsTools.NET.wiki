@@ -22,7 +22,7 @@ void LoadAssetsFile(string filePath)
         var name = goBase["m_Name"].AsString;
         Console.WriteLine(name);
 
-        var components = goBase["m_Components/Array"];
+        var components = goBase["m_Components.Array"];
         foreach (var data in components)
         {
             var componentPointer = component["component"];
@@ -98,7 +98,7 @@ Console.WriteLine(name);
 This gets the m_Name field and gets the value as a string. You should always use the .As version that corresponds to the type. For example, to get m_Tag you should use `goBase["m_Tag"].AsUShort`.
 
 ```cs
-var components = goBase["m_Components/Array"];
+var components = goBase["m_Components.Array"];
 foreach (var data in components)
 {
     var componentPointer = component["component"];
@@ -106,7 +106,7 @@ foreach (var data in components)
 }
 ```
 
-Here we get `m_Components/Array` and loop through the elements. Each element returns `ComponentPair data` so we need to get the pointer field called `component`.
+Here we get `m_Components.Array` and loop through the elements. Each element returns `ComponentPair data` so we need to get the pointer field called `component`.
 
 ```cs
 var componentExtInfo = manager.GetExtAsset(afileInst, componentPointer);
