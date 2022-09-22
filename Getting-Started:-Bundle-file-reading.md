@@ -1,6 +1,6 @@
 ## Note: this documentation applies to AT3 which hasn't been released yet.
 
-This is a simple program to read every GameObject in a bundle file and print its name and a list of components. Make sure to read `Getting Started: Assets file reading` first.
+This is a simple program to read every Texture2D in a bundle file and print its name and dimensions. Make sure to read `Getting Started: Assets file reading` first.
 
 ```cs
 using AssetsTools.NET;
