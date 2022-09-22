@@ -1,0 +1,19 @@
+AT3 makes MonoBehaviour loading trivial. First, decide what scripting backend the game uses. Only Mono and IL2CPP are supported at the moment.
+
+If your game uses Mono, you should have many dlls in the Game/Game_Data/Managed folder. If this is the case, install `AssetsTools.NET.Mono`.
+
+If your game uses CPP2IL, you should have a global-metadata.dat in Managed (depends on platform). In this case, install `AssetsTools.NET.Cpp2IL`.
+
+After creating the `AssetsManager`, you can set up MonoBehaviour deserialization with `manager.SetMonoTempGenerator()`.
+
+```cs
+// mono
+manager.SetMonoTempGenerator(new MonoCecilTempGenerator("path/to/game/managed/folder"));
+
+// il2cpp
+FindCpp2IlFilesResult il2cppFiles = FindCpp2IlFiles.Find(fileDir);
+if (il2cppFiles.success)
+{
+    manager.SetMonoTempGenerator(new Cpp2IlTempGenerator(il2cppFiles.metaPath, il2cppFiles.asmPath));
+}
+```
