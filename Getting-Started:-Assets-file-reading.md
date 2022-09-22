@@ -18,14 +18,14 @@ void LoadAssetsFile(string filePath)
 
     foreach (var goInfo in afile.GetAssetsOfType(AssetClassID.GameObject))
     {
-        var goBase = manager.GetBaseField(afile, goInfo);
+        var goBase = manager.GetBaseField(afileInst, goInfo);
         var name = goBase["m_Name"].AsString;
         Console.WriteLine(name);
 
         var components = goBase["m_Components.Array"];
         foreach (var data in components)
         {
-            var componentPointer = component["component"];
+            var componentPointer = data["component"];
             var componentExtInfo = manager.GetExtAsset(afileInst, componentPointer);
             var componentType = (AssetClassID)componentExtInfo.info.TypeId;
 
@@ -67,7 +67,7 @@ Load the correct class database (cldb) version from the class package (tpk).
 ```cs
 foreach (var goInfo in afile.GetAssetsOfType(AssetClassID.GameObject))
 {
-    var goBase = manager.GetBaseField(afile, goInfo);
+    var goBase = manager.GetBaseField(afileInst, goInfo);
     ...
 }
 ```
@@ -101,7 +101,7 @@ This gets the m_Name field and gets the value as a string. You should always use
 var components = goBase["m_Components.Array"];
 foreach (var data in components)
 {
-    var componentPointer = component["component"];
+    var componentPointer = data["component"];
     ...
 }
 ```
