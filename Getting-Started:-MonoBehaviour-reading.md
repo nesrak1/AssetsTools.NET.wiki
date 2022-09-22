@@ -17,3 +17,5 @@ if (il2cppFiles.success)
     manager.SetMonoTempGenerator(new Cpp2IlTempGenerator(il2cppFiles.metaPath, il2cppFiles.asmPath));
 }
 ```
+
+After that, using `GetBaseField` should automatically retrieve the necessary data.
