@@ -66,3 +66,11 @@ Finally, we loop over all Texture2D infos. For each one, we deserialize the asse
 ## Do I need to load the class package?
 
 Most bundles have a type tree, so loading the class database isn't necessary for reading. However, if the game uses [`DisableWriteTypeTree`](https://docs.unity3d.com/ScriptReference/BuildAssetBundleOptions.DisableWriteTypeTree.html), you will need to load the class package. You can check this by opening any of the assets files in your bundle and checking if `afile.Metadata.TypeTreeEnabled` is true. If it is, you're all set. Otherwise, you need to read the class package.
+
+## My bundle is very large. How do I decompress to file?
+
+```cs
+var bunInst = manager.LoadBundleFile(args[0], false);
+var bunStream = File.Open("somepath.unity3d", FileMode.Create);
+bunInst.file = BundleHelper.UnpackBundleToStream(bunInst.file, bunStream);
+```
