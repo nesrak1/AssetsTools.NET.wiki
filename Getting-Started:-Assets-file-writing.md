@@ -47,7 +47,7 @@ goBase["m_Name"].AsString = "New GameObject Name";
 replacers.Add(new AssetsReplacerFromMemory(afileInst.file, goInfo, goBase));
 ```
 
-The constructor for `AssetsReplacerFromMemory` tells AssetsTools.NET to copy the information from goInfo and use the updated fields from goBase.
+The constructor for `AssetsReplacerFromMemory` tells AssetsTools.NET to copy the information from `goInfo` and use the updated fields from `goBase`.
 
 Now we can save the assets file with changes from the replacers list.
 
@@ -75,7 +75,7 @@ newArrayItem["component.m_PathID"].AsLong = 345;
 m_Component.Children.Add(newArrayItem);
 ```
 
-It is not mandatory to set every field of an object create with `ValueBuilder`. `ValueBuilder` initializes all fields to 0 or empty string depending on the type. In the above example, we could delete the line setting m_FileID and it would work the same.
+It is not mandatory to set every field of an object created with `ValueBuilder`. `ValueBuilder` initializes all fields to 0 or empty string depending on the type. In the above example, we could delete the line setting m_FileID and it would work the same.
 
 ## Adding new assets to assets files
 
