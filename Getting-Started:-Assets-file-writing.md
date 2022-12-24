@@ -36,7 +36,7 @@ goBase["m_Name"].AsString = "New GameObject Name";
 
 That's all it takes to replace a field. Again, make sure you use the correct AsXXX property for the type.
 
-Now it's time to save the asset into the assets file, then to save the assets file. To do this, we first need to make a list of `AssetsReplacer`s. Replacers are objects that tell AssetsTools.NET what assets to update and how. For example, one replacer is `AssetsRemover` which, as you can guess, removes an asset from an assets file. In our case, we want to modify an existing asset from memory (as opposed to , so we'll use `AssetsReplacerFromMemory`.
+Now it's time to save the asset into the assets file, then to save the assets file. To do this, we first need to make a list of `AssetsReplacer`s. Replacers are objects that tell AssetsTools.NET what assets to update and how. For example, one replacer is `AssetsRemover` which, as you can guess, removes an asset from an assets file. In our case, we want to modify an existing asset from memory, so we'll use `AssetsReplacerFromMemory`.
 
 ```cs
 var replacers = new List<AssetsReplacer>();
