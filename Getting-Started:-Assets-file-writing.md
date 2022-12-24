@@ -1,6 +1,6 @@
-## Note: this documentation applies to AT3 which hasn't been released yet. Make sure to read `Getting Started: Assets file reading` first.
+## Note: this documentation applies to AT3 which hasn't been released yet.
 
-Any code shown here is subject to change.
+Any code shown here is subject to change. Make sure to read `Getting Started: Assets file reading` first.
 
 There are many different ways to modify an assets file. We'll start with modifying a field of a single asset. Let's say we have a GameObject like this:
 
