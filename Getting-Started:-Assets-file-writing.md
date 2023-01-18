@@ -79,25 +79,11 @@ It is not mandatory to set every field of an object created with `ValueBuilder`.
 
 ## Adding new assets to assets files
 
-Adding new assets is roughly the same. `ValueBuilder` can also create entire new assets instead of just array items.
+Adding new assets is roughly the same. `ValueBuilder` can also create entire new assets instead of just array items. A shortcut with ValueBuilder is `manager.CreateValueBaseField` which lets you skip making the template field.
 
 ```cs
 var textAssetClassId = (int)AssetClassID.TextAsset;
-var templateField = new AssetTypeTemplateField();
-
-// if from a bundle, prefer using the bundle's type tree for the template
-if (afile.Metadata.TypeTreeEnabled)
-{
-    var typeTreeType = AssetHelper.FindTypeTreeTypeByID(afile.Metadata, textAssetClassId);
-    templateField.FromTypeTree(typeTreeType);
-}
-else
-{
-    var cldbType = AssetHelper.FindAssetClassByID(am.classDatabase, textAssetClassId);
-    templateField.FromClassDatabase(am.classDatabase, cldbType);
-}
-
-var newBaseField = ValueBuilder.DefaultValueFieldFromTemplate(templateField);
+var newBaseField = manager.CreateValueBaseField(afileInst, textAssetClassId);
 
 // set fields
 newBaseField["m_Name"].AsString = "interesting_textasset";
@@ -118,4 +104,35 @@ You might notice we use a different constructor for `AssetsReplacerFromMemory` h
 
 ## Adding new MonoBehaviour assets
 
-todo
+MonoBehaviours are a complicated issue. To add them depends on if your game is before Unity 5.5 or at/after and whether the script is being used in this file yet.
+
+### Adding MonoBehaviours U5.5+ (when a MonoBehaviour of the same class exists in file)
+
+If a MonoBehaviour of the same class exists already, you're a bit in luck. You can find the script index you want by looking in `metadata.ScriptTypes` or by using the helper method `AssetHelper.GetAssetsFileScriptInfos`. Whatever the index into that list is, that will be your script index. You'll also need to set the MonoBehaviour's `m_Script` field to the pointer to the MonoScript.
+
+If you don't have a full type tree enabled, you'll need to manually call your temp generator for the template fields for your new MonoBehaviour. Here's some basic code to find a class called "Test123" and create a new MonoBehaviour of it.
+
+```cs
+var monoBehaviourClassId = (int)AssetClassID.MonoBehaviour;
+
+var scriptTypeInfos = AssetHelper.GetAssetsFileScriptInfos(manager, afileInst);
+var testScriptIndex = (ushort)scriptTypeInfos.FindIndex(s => s.className == "Test123");
+var testMonoScriptPPtr = afile.ScriptTypes[testScriptIndex];
+    
+var newBaseField = manager.CreateValueBaseField(afileInst, monoBehaviourClassId, testScriptIndex);
+
+newBaseField["m_Script.m_FileID"].AsInt = testMonoScriptPPtr.FileId;
+newBaseField["m_Script.m_PathID"].AsLong = testMonoScriptPPtr.PathId;
+
+// ...
+
+reps.Add(new AssetsReplacerFromMemory(0, newPathId, monoBehaviourClassId, testScriptIndex, newBaseField.WriteToByteArray()));
+```
+
+### Adding MonoBehaviours U5.5+ (when a MonoBehaviour of the same class doesn't exist in file)
+
+If a MonoBehaviour of the same class is not in the file you're editing, you'll have to add it (and this is not very easy).
+
+If the script was originally in the game and the file is not from a standalone bundle, you can find the MonoScript you want to reference in the globalgamemanagers file. You'll need to manually iterate through the MonoScript assets to find the one that matches the class name and namespace and whatnot that you want. Take note of its path id. To find the relative file id to globalgamemanagers, check `afile.Metadata.Externals` for the index and add one. For example, if globalgamemanagers is the second external (`afile.Metadata.Externals[1]`) then its file id is 2. With those two values in mind, create a new entry in `afile.Metadata.ScriptTypes` with a new AssetPPtr with the file id and path id you just found. Then, do the previous method with the script index being the index into the ScriptTypes list.
+
+If you want to add into a standalone bundle, you'll also need to make the additional step of creating the MonoScript. To do this, you need to fill out all the fields in it including the hash, which I do not yet know how to generate. Your best bet is to copy it from another MonoScript in a different bundle/globalgamemanagers.
