@@ -86,6 +86,8 @@ using (AssetsFileWriter writer = new AssetsFileWriter(args[0] + ".mod"))
 
 Here we write the bundle with the changes made in the replacers to file. Pretty easy.
 
+---
+
 If you wanted to write to file first for whatever reason (maybe the file is very large), you can do that as well.
 
 ```cs
