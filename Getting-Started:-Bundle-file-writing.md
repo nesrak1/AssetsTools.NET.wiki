@@ -107,3 +107,26 @@ using (AssetsFileWriter writer = new AssetsFileWriter(args[0] + ".mod"))
 ```
 
 The arguments are a bit different for FromStream (FromMemory is very similar too). The third argument should be true for any serialized (assets) files. Since we are importing an assets file, this should be true. The fourth argument is the stream to read from. The fifth and sixth arguments are the start position in the file and the size. The size is set to -1 here to read the entire file.
+
+## Compressing the bundle
+
+When you write a bundle, it will be uncompressed. You can compress the bundle after writing it to disk or memory. If the bundle is large, I suggest writing it to file first, reopening it, then packing it.
+
+```cs
+// ...
+
+using (AssetsFileWriter writer = new AssetsFileWriter(args[0] + ".mod.uncompressed"))
+{
+    bun.Write(writer, bundleReplacers);
+}
+
+var newUncompressedBundle = new AssetBundleFile();
+newUncompressedBundle.Read(new AssetsFileReader(File.OpenRead(args[0] + ".mod.uncompressed")));
+
+using (AssetsFileWriter writer = new AssetsFileWriter(args[0] + ".mod.compressed"))
+{
+    newUncompressedBundle.Pack(newUncompressedBundle.Reader, writer, AssetBundleCompressionType.LZ4);
+}
+
+newUncompressedBundle.Close();
+```
