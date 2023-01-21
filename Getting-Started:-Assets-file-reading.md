@@ -39,7 +39,7 @@ if (args.Length < 1) {
     return;
 }
 
-Load(args[0]);
+LoadAssetsFile(args[0]);
 ```
 
 Let's go over each part of the program.
