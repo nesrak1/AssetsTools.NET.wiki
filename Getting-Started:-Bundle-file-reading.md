@@ -6,7 +6,7 @@ This is a simple program to read every Texture2D in a bundle file and print its 
 using AssetsTools.NET;
 using AssetsTools.NET.Extra;
 
-void LoadAssetsFile(string filePath)
+void LoadBundleFile(string filePath)
 {
     var manager = new AssetsManager();
 
@@ -29,7 +29,7 @@ if (args.Length < 1) {
     return;
 }
 
-Load(args[0]);
+LoadBundleFile(args[0]);
 ```
 
 Let's go over each part of the program.
