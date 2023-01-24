@@ -108,7 +108,7 @@ foreach (var data in components)
 }
 ```
 
-Here we get `m_Components.Array` and loop through the elements. Each element returns `ComponentPair data` so we need to get the pointer field called `component`.
+Here we get `m_Components.Array` and loop through the elements. Each element returns `ComponentPair data` so we need to get the pointer field called `component`. Note that this could've also been written as `goBase["m_Components"]["Array"]`. The `A.B` syntax is shorthand for reading into multiple fields at once.
 
 ```cs
 var componentExtInfo = manager.GetExtAsset(afileInst, componentPointer);
