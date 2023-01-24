@@ -91,12 +91,11 @@ newBaseField["m_Script"].AsString = "interesting text";
 
 // write asset
 var newPathId = 12345L;
-reps.Add(new AssetsReplacerFromMemory(0, newPathId, textAssetClassId, 0xffff, newBaseField.WriteToByteArray()));
+reps.Add(new AssetsReplacerFromMemory(newPathId, textAssetClassId, 0xffff, newBaseField.WriteToByteArray()));
 ```
 
 You might notice we use a different constructor for `AssetsReplacerFromMemory` here. Because we don't have an info to copy from, we need to put everything in ourselves. Here's what those parameters represent:
 
-* `0`: File ID. You can leave this at 0. Originally it was intended in case you wanted to write multiple assets files with one replacers list. I expect to remove this before v3 release.
 * `newPathId`: Path ID. Pick any path ID that currently isn't being used (including the new ones in your replacer list). In level files, all path IDs need to be consecutive. For bundles, any random path ID is probably fine.
 * `textAssetClassId`: The class/type ID of the new asset.
 * `0xffff`: The mono script index. This is a lookup into the `afile.Metadata.ScriptTypes`. If your asset is not a MonoBehaviour, leave this at 0xffff.
