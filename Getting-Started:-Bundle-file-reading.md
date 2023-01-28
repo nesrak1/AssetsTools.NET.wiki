@@ -46,7 +46,7 @@ var afileInst = manager.LoadAssetsFileFromBundle(bunInst, 0, false);
 var afile = afileInst.file;
 ```
 
-First, we tell the manager to load the bundle file with the "decompress" flag set to true. This means AT will decompress the bundle fully to memory and reopen it. You may want to set this to false and decompress manually if the bundle is > 1GB.
+First, we tell the manager to load the bundle file with the "decompress" flag set to true. This means AT will decompress LZMA bundles fully to memory and reopen it. You may want to set this to false and decompress manually if the bundle is > 1GB. For LZ4 bundles, they will be decompressed in pieces as you read it. If you set the decompress flag to false, you can check if the data is compressed or not by checking `bunInst.file.DataIsCompressed`.
 
 Next, we load the first assets file (index 0) in the bundle. You can use `bunInst.file.GetAllFileNames()` to list all files if you want.
 
