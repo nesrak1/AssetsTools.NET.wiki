@@ -1,4 +1,4 @@
-## Why is there an `Array Array` object under every array when other libraries show it?
+## Why is there an `Array Array` object under every array when other library doesn't show it?
 
 Other tools like UnityPy and AssetRipper are hiding the Array field since all Arrays have them. I chose not to hide them because you can manually read and manipulate the TypeTree fields and it might be a bit confusing when you find an Array field in the TypeTree when there isn't actually one in the deserialized fields.
 
