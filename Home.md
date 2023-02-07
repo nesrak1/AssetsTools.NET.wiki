@@ -7,8 +7,8 @@
 5. [Bundle file writing](https://github.com/nesrak1/AssetsTools.NET/wiki/Getting-Started:-Bundle-file-writing)
 
 # Misc
-[Reading asset paths from resources.assets and bundles (container)](https://github.com/nesrak1/AssetsTools.NET/wiki/Reading-asset-paths-from-resources.assets-and-bundles)
-[Decoding Texture2Ds](https://github.com/nesrak1/AssetsTools.NET/wiki/Decoding-Texture2Ds)
+* [Reading asset paths from resources.assets and bundles (container)](https://github.com/nesrak1/AssetsTools.NET/wiki/Reading-asset-paths-from-resources.assets-and-bundles)
+* [Decoding Texture2Ds](https://github.com/nesrak1/AssetsTools.NET/wiki/Decoding-Texture2Ds)
 
 # Advanced
-[Adding new MonoBehaviours](https://github.com/nesrak1/AssetsTools.NET/wiki/Advanced:-Adding-new-MonoBehaviours)
+* [Adding new MonoBehaviours](https://github.com/nesrak1/AssetsTools.NET/wiki/Advanced:-Adding-new-MonoBehaviours)
