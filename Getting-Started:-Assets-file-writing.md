@@ -47,7 +47,7 @@ goBase["m_Name"].AsString = "New GameObject Name";
 replacers.Add(new AssetsReplacerFromMemory(afileInst.file, goInfo, goBase));
 ```
 
-The constructor for `AssetsReplacerFromMemory` tells AssetsTools.NET to copy the information from `goInfo` and use the updated fields from `goBase`.
+The constructor for `AssetsReplacerFromMemory` tells AssetsTools.NET to copy the information from `goInfo` and use the updated fields from `goBase`. You should only pass the base field into replacers. Do not pass any children fields into replacers as passing the base field will handle any children fields for you.
 
 Now we can save the assets file with changes from the replacers list.
 
