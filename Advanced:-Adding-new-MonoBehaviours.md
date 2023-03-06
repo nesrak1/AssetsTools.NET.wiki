@@ -12,7 +12,7 @@ If you don't have a full type tree enabled, you'll need to manually call your te
 var monoBehaviourClassId = (int)AssetClassID.MonoBehaviour;
 
 var scriptTypeInfos = AssetHelper.GetAssetsFileScriptInfos(manager, afileInst);
-var testScriptIndex = scriptTypeInfos.Values.ToList().FindIndex(s => s.className == "Test123");
+var testScriptIndex = scriptTypeInfos.Values.ToList().FindIndex(s => s.ClassName == "Test123");
 if (testScriptIndex == -1)
     throw new Exception("Couldn't find the script index of class Test123!");
 
