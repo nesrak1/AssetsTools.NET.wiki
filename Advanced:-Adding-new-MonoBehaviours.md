@@ -12,10 +12,13 @@ If you don't have a full type tree enabled, you'll need to manually call your te
 var monoBehaviourClassId = (int)AssetClassID.MonoBehaviour;
 
 var scriptTypeInfos = AssetHelper.GetAssetsFileScriptInfos(manager, afileInst);
-var testScriptIndex = (ushort)scriptTypeInfos.FindIndex(s => s.className == "Test123");
+var testScriptIndex = scriptTypeInfos.Values.ToList().FindIndex(s => s.className == "Test123");
+if (testScriptIndex == -1)
+    throw new Exception("Couldn't find the script index of class Test123!");
+
 var testMonoScriptPPtr = afile.ScriptTypes[testScriptIndex];
     
-var newBaseField = manager.CreateValueBaseField(afileInst, monoBehaviourClassId, testScriptIndex);
+var newBaseField = manager.CreateValueBaseField(afileInst, monoBehaviourClassId, (ushort)testScriptIndex);
 
 newBaseField["m_Script.m_FileID"].AsInt = testMonoScriptPPtr.FileId;
 newBaseField["m_Script.m_PathID"].AsLong = testMonoScriptPPtr.PathId;
