@@ -9,6 +9,7 @@ If a MonoBehaviour of the same class exists already, you're in a bit in luck. Yo
 If you don't have a full type tree enabled, you'll need to manually call your temp generator for the template fields for your new MonoBehaviour. Here's some basic code to find a class called "Test123" and create a new MonoBehaviour of it.
 
 ```cs
+var newPathId = 123456;
 var monoBehaviourClassId = (int)AssetClassID.MonoBehaviour;
 
 var scriptTypeInfos = AssetHelper.GetAssetsFileScriptInfos(manager, afileInst);
@@ -16,7 +17,7 @@ var testScriptIndex = scriptTypeInfos.Values.ToList().FindIndex(s => s.ClassName
 if (testScriptIndex == -1)
     throw new Exception("Couldn't find the script index of class Test123!");
 
-var testMonoScriptPPtr = afile.ScriptTypes[testScriptIndex];
+var testMonoScriptPPtr = afile.Metadata.ScriptTypes[testScriptIndex];
     
 var newBaseField = manager.CreateValueBaseField(afileInst, monoBehaviourClassId, (ushort)testScriptIndex);
 
@@ -25,7 +26,7 @@ newBaseField["m_Script.m_PathID"].AsLong = testMonoScriptPPtr.PathId;
 
 // ...
 
-reps.Add(new AssetsReplacerFromMemory(0, newPathId, monoBehaviourClassId, testScriptIndex, newBaseField.WriteToByteArray()));
+reps.Add(new AssetsReplacerFromMemory(newPathId, monoBehaviourClassId, (ushort)testScriptIndex, newBaseField.WriteToByteArray()));
 ```
 
 ### Adding MonoBehaviours U5.5+ (when a MonoBehaviour of the same class doesn't exist in file)
