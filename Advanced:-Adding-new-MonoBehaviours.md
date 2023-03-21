@@ -9,7 +9,11 @@ If a MonoBehaviour of the same class exists already, you're in a bit in luck. Yo
 If you don't have a full type tree enabled, you'll need to manually call your temp generator for the template fields for your new MonoBehaviour. Here's some basic code to find a class called "Test123" and create a new MonoBehaviour of it.
 
 ```cs
-var newPathId = 123456;
+var newMbPathId = 123456;
+
+// game object to attach to
+var gameObjectPathId = 12345;
+
 var monoBehaviourClassId = (int)AssetClassID.MonoBehaviour;
 
 var scriptTypeInfos = AssetHelper.GetAssetsFileScriptInfos(manager, afileInst);
@@ -21,12 +25,30 @@ var testMonoScriptPPtr = afile.Metadata.ScriptTypes[testScriptIndex];
     
 var newBaseField = manager.CreateValueBaseField(afileInst, monoBehaviourClassId, (ushort)testScriptIndex);
 
+newBaseField["m_GameObject.m_FileID"].AsInt = 0; // asset is in the same file, so 0 is fine
+newBaseField["m_GameObject.m_PathID"].AsLong = gameObjectPathId;
+newBaseField["m_Enabled"].AsByte = 1;
 newBaseField["m_Script.m_FileID"].AsInt = testMonoScriptPPtr.FileId;
 newBaseField["m_Script.m_PathID"].AsLong = testMonoScriptPPtr.PathId;
 
 // ...
 
-reps.Add(new AssetsReplacerFromMemory(newPathId, monoBehaviourClassId, (ushort)testScriptIndex, newBaseField.WriteToByteArray()));
+reps.Add(new AssetsReplacerFromMemory(newMbPathId, monoBehaviourClassId, (ushort)testScriptIndex, newBaseField.WriteToByteArray()));
+```
+
+To actually use the MonoBehaviour (assuming it's not a ScriptableObject that can be parentless), you'll also need to add it to a GameObject.
+
+```cs
+var gameObjectInfo = afile.GetAssetInfo(gameObjectPathId);
+var gameObjectBaseField = assetsManager.GetBaseField(afileInst, gameObjectInfo);
+var gameObjectCompArray = gameObjectBaseField["m_Component.Array"];
+
+var mbCompEntry = ValueBuilder.DefaultValueFieldFromArrayTemplate(gameObjectCompArray);
+mbCompEntry["component.m_FileID"].AsInt = 0; // asset is in the same file, so 0 is fine
+mbCompEntry["component.m_PathID"].AsInt = newMbPathId;
+gameObjectCompArray.Children.Add(mbCompEntry);
+
+reps.Add(new AssetsReplacerFromMemory(afile, gameObjectInfo, gameObjectBaseField));
 ```
 
 ### Adding MonoBehaviours U5.5+ (when a MonoBehaviour of the same class doesn't exist in file)
