@@ -1,6 +1,6 @@
 AT3 makes MonoBehaviour loading trivial. First, decide what scripting backend the game uses. Only Mono and IL2CPP are supported at the moment.
 
-If your game uses Mono, you should have many dlls in the Game/Game_Data/Managed folder. If this is the case, install `AssetsTools.NET.Mono`.
+If your game uses Mono, you should have many dlls in the Game/Game_Data/Managed folder. If this is the case, install `AssetsTools.NET.MonoCecil`.
 
 If your game uses CPP2IL, you should have a global-metadata.dat in Managed (depends on platform). In this case, install `AssetsTools.NET.Cpp2IL`.
 
