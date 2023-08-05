@@ -36,25 +36,29 @@ goBase["m_Name"].AsString = "New GameObject Name";
 
 That's all it takes to replace a field. Again, make sure you use the correct AsXXX property for the type.
 
-Now it's time to save the asset into the assets file, then to save the assets file. To do this, we first need to make a list of `AssetsReplacer`s. Replacers are objects that tell AssetsTools.NET what assets to update and how. For example, one replacer is `AssetsRemover` which, as you can guess, removes an asset from an assets file. In our case, we want to modify an existing asset from memory, so we'll use `AssetsReplacerFromMemory`.
+Now it's time to save the asset and then the assets file. To do this, we first add an `AssetsReplacer` to the info. This tells AssetsTools.NET how to modify the asset. In our case, we can use `SetNewData` as a quick way to apply an `AssetsReplacerFromMemory` for base fields. Another replacer you could use is the `AssetsRemover` which removes the asset from the file.
 
 ```cs
-var replacers = new List<AssetsReplacer>();
-
 var goBase = manager.GetBaseField(afileInst, goInfo);
 goBase["m_Name"].AsString = "New GameObject Name";
 
-replacers.Add(new AssetsReplacerFromMemory(afileInst.file, goInfo, goBase));
+goInfo.SetNewData(goBase);
 ```
 
-The constructor for `AssetsReplacerFromMemory` tells AssetsTools.NET to copy the information from `goInfo` and use the updated fields from `goBase`. You should only pass the base field into replacers. Do not pass any children fields into replacers. Passing the base field will handle any children fields for you.
+Alternatively, you can manually use a replacer.
 
-Now we can save the assets file with changes from the replacers list.
+```cs
+goInfo.Replacer = new ContentReplacerFromBuffer(goBase.WriteToByteArray());
+```
+
+Internally, `SetNewData` creates a `ContentReplacerFromBuffer` like the second method. It serializes the base field back to a byte array and tells AssetsTools.NET to replace the entire asset with the byte array on write. You should only pass the base field into replacers, don't pass any children fields into replacers. Passing the base field will handle any children fields for you.
+
+Now we can save the assets file with changes.
 
 ```cs
 using (AssetsFileWriter writer = new AssetsFileWriter("sharedassets0.assets.mod"))
 {
-    afile.Write(writer, 0, replacers);
+    afile.Write(writer);
 }
 ```
 
@@ -75,7 +79,7 @@ newArrayItem["component.m_PathID"].AsLong = 345;
 m_Component.Children.Add(newArrayItem);
 ```
 
-It is not mandatory to set every field of an object created with `ValueBuilder`. `ValueBuilder` initializes all fields to 0 or empty string depending on the type. In the above example, we could delete the line setting m_FileID and it would work the same.
+It is not mandatory to set every field of an object created with `ValueBuilder`. `ValueBuilder` initializes all fields to 0 or empty string depending on the type. In the above example, we could delete the line setting `m_FileID` and it would work the same.
 
 ## Adding new assets to assets files
 
@@ -83,23 +87,17 @@ Adding new assets is roughly the same. `ValueBuilder` can also create entire new
 
 ```cs
 var textAssetClassId = (int)AssetClassID.TextAsset;
+var newPathId = 12345L; // can be anything as long as it hasn't been used yet
 var newBaseField = manager.CreateValueBaseField(afileInst, textAssetClassId);
-
 // set fields
-newBaseField["m_Name"].AsString = "interesting_textasset";
+newBaseField["m_Name"].AsString = "interesting textasset";
 newBaseField["m_Script"].AsString = "interesting text";
-
-// write asset
-var newPathId = 12345L;
-reps.Add(new AssetsReplacerFromMemory(newPathId, textAssetClassId, 0xffff, newBaseField.WriteToByteArray()));
+// make new info
+var newInfo = AssetFileInfo.Create(afile, newPathId, textAssetClassId);
+newInfo.SetNewData(newBaseField);
+// add it to the assets file
+afile.Metadata.AssetInfos.Add(newInfo);
 ```
-
-You might notice we use a different constructor for `AssetsReplacerFromMemory` here. Because we don't have an info to copy from, we need to put everything in ourselves. Here's what those parameters represent:
-
-* `newPathId`: Path ID. Pick any path ID that currently isn't being used (including the new ones in your replacer list). In level files, all path IDs need to be consecutive. For bundles, any random path ID is probably fine.
-* `textAssetClassId`: The class/type ID of the new asset.
-* `0xffff`: The mono script index. This is a lookup into the `afile.Metadata.ScriptTypes`. If your asset is not a MonoBehaviour, leave this at 0xffff.
-* `newBaseField.WriteToByteArray()`: The bytes for this asset.
 
 ## Adding new MonoBehaviour assets
 
