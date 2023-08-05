@@ -12,7 +12,7 @@ void PatchBundle(string filePath)
 {
     var manager = new AssetsManager();
 
-	var fileIndex = 0;
+    var fileIndex = 0;
     var bunInst = manager.LoadBundleFile(args[0], true);
     var bun = bunInst.file;
     var afileInst = manager.LoadAssetsFileFromBundle(bunInst, fileIndex, false);
@@ -27,7 +27,7 @@ void PatchBundle(string filePath)
 
     bun.BlockAndDirInfo.DirectoryInfos[fileIndex].SetNewData(afile);
     // or you can manually set a replacer
-	// bun.BlockAndDirInfo.DirectoryInfos[fileIndex].Replacer = new ContentReplacerFromAssets(afile);
+    // bun.BlockAndDirInfo.DirectoryInfos[fileIndex].Replacer = new ContentReplacerFromAssets(afile);
 
     using (AssetsFileWriter writer = new AssetsFileWriter(args[0] + ".mod"))
     {
@@ -61,9 +61,9 @@ This is the usual setup. We load the first file from the bundle as an assets fil
 ```cs
 foreach (var texInfo in afile.GetAssetsOfType(AssetClassID.TextAsset))
 {
-	var texBase = manager.GetBaseField(afileInst, texInfo);
-	texBase["m_Name"].AsString += " abcdefg";
-	texInfo.SetNewData(texBase);
+    var texBase = manager.GetBaseField(afileInst, texInfo);
+    texBase["m_Name"].AsString += " abcdefg";
+    texInfo.SetNewData(texBase);
 }
 ```
 
