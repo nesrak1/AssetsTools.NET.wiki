@@ -24,7 +24,8 @@ void LoadBundleFile(string filePath)
     }
 }
 
-if (args.Length < 1) {
+if (args.Length < 1)
+{
     Console.WriteLine("need a file argument");
     return;
 }
