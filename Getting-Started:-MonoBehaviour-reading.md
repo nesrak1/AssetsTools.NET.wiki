@@ -11,7 +11,7 @@ After creating the `AssetsManager`, you can set up MonoBehaviour deserialization
 manager.MonoTempGenerator = new MonoCecilTempGenerator("path/to/game/managed/folder");
 
 // il2cpp
-FindCpp2IlFilesResult il2cppFiles = FindCpp2IlFiles.Find(fileDir);
+FindCpp2IlFilesResult il2cppFiles = FindCpp2IlFiles.Find("path/to/game/_data/folder");
 if (il2cppFiles.success)
 {
     manager.MonoTempGenerator = new Cpp2IlTempGenerator(il2cppFiles.metaPath, il2cppFiles.asmPath);
