@@ -114,7 +114,7 @@ When you write a bundle, it will be uncompressed. You can compress the bundle af
 var uncompressedName = args[0] + ".mod.uncompressed";
 using (AssetsFileWriter writer = new AssetsFileWriter(uncompressedName))
 {
-    bun.Write(writer, bundleReplacers);
+    bun.Write(writer);
 }
 
 var newUncompressedBundle = new AssetBundleFile();
@@ -122,7 +122,7 @@ newUncompressedBundle.Read(new AssetsFileReader(File.OpenRead(uncompressedName))
 
 using (AssetsFileWriter writer = new AssetsFileWriter(args[0] + ".mod.compressed"))
 {
-    newUncompressedBundle.Pack(newUncompressedBundle.Reader, writer, AssetBundleCompressionType.LZ4);
+    newUncompressedBundle.Pack(writer, AssetBundleCompressionType.LZ4);
 }
 
 newUncompressedBundle.Close();
