@@ -96,7 +96,7 @@ newBaseField["m_Script"].AsString = "interesting text";
 var newInfo = AssetFileInfo.Create(afile, newPathId, textAssetClassId);
 newInfo.SetNewData(newBaseField);
 // add it to the assets file
-afile.Metadata.AssetInfos.Add(newInfo);
+afile.Metadata.AddAssetInfo(newInfo);
 ```
 
 ## Adding new MonoBehaviour assets
