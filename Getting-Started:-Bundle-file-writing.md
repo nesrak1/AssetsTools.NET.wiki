@@ -1,5 +1,3 @@
-## Note: this documentation applies to AT3 which hasn't been released yet.
-
 Let's say you've written code to modify the assets file in a bundle and want to insert the changes back into a bundle. There are two options: either to use `ContentReplacerFromAssets` or `ContentReplacerFromMemory`. If you use the FromAssets version, you can skip writing to a `MemoryStream`.
 
 Example to add a string to the end of every TextAsset's name (this is pretty worthless but makes for an easy example).
