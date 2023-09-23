@@ -1,5 +1,3 @@
-## Note: this documentation applies to AT3 which hasn't been released yet.
-
 This is a simple program to read every GameObject in a serialized file (assets file) and print its name and a list of components.
 
 ```cs
