@@ -1,5 +1,3 @@
-## Note: this documentation applies to AT3 which hasn't been released yet.
-
 Assuming you've installed the Texture nuget plugin, and some kind of image library like ImageSharp or System.Drawing, extracting textures is decently easy. Since it's open to any image library, it's a little more complicated than just "save to png", but it's easier than doing it all by hand. The decoder code is provided by AssetRipper's texture decoder library.
 
 ```cs
