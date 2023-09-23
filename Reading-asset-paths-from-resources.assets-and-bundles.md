@@ -1,5 +1,3 @@
-## Note: this documentation applies to AT3 which hasn't been released yet.
-
 This isn't a feature of the library, but it may be helpful to know. Some assets such as resources assets have full paths rather than just names. UABE shows these paths in the Container column.
 
 #### resources.assets
