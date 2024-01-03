@@ -20,7 +20,7 @@ void LoadAssetsFile(string filePath)
         var name = goBase["m_Name"].AsString;
         Console.WriteLine(name);
 
-        var components = goBase["m_Components.Array"];
+        var components = goBase["m_Component.Array"];
         foreach (var data in components)
         {
             var componentPointer = data["component"];
