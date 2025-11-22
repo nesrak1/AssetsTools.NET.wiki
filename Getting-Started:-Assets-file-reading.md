@@ -49,7 +49,7 @@ manager.LoadClassPackage("classdata.tpk");
 
 This creates an AssetsManager and loads the classdata.tpk file. The AssetsManager handles loading and managing multiple assets files and bundles at the same time. The tpk file contains information about how to deserialize assets for various engine versions, so without this you can't deserialize any assets. Bundle files (.unity3d) are an exception since they embed this information most of the time. (More on this in the bundle loading section).
 
-You can grab a tpk here: https://github.com/AssetRipper/Tpk/actions/workflows/type_tree_tpk.yml (do not use the brotli version.)
+You can grab a tpk here: https://github.com/AssetRipper/Tpk/blob/master/README.md (do not use the brotli version.)
 
 ```cs
 var afileInst = manager.LoadAssetsFile(filePath, true);
